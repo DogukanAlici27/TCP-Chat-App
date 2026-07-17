@@ -1,0 +1,15 @@
+17.07.2026 TCP-Chat
+
+	-Hangi Thread boş?
+		Hangisi dolu?
+		Kuyruğa mı atsın?
+		Thread'i tekrar kullansın mı? Hepsini Executor yönetiyor.
+	-Blocking, bir işi beklemek demektir yani thread ilerleyemez. mesela reader.readline()"a bir mesaj gelmezse orada kalırız blocklanırız.Bu sırada thread uyutulur.aynı şey accept() için de geçerli
+	-İnput stream veri alır , output stream veri gönderir
+	-socketin içinde 2 tane yol vardır. birisi inputstream diğeri outputstream.
+	-InputStream karşı taraftan gelen byteları okur, outputstream ise karşı tarafa byteları gönderir.
+	"Ama inputstream string bilmez,inputstream byte olarak okur, inputstreamreader ise bu byteları karaktere çevirir.oradan da bufferedreader'a giderek karakterler metine dönüşür.
+	-clientheader olayı da diyelim ali geldi server hoş geldn dedi ali ile sohbete başlarsa yeni gelecek clienti kaçırır bekletir, bunun yerine ona bir işçi atayıp girişe geliyor.işte o işçi cilentheader.
+	-Runable bu sınıf bir thread üzerinde çalışabilir demektir.Run() fonksiyonu ise thread başladığında çalıştırılacak fonksiyondur
+
+

@@ -1,0 +1,31 @@
+17.07.2026 --- TCP CHAT
+
+	-Bir bilgisayarda sadece ip yetmez, port da önemlidir.İp adresini apartman adresi gibi düşün.Kapı numarası ise port'tur.
+	-Socket ip+port üzerinden açılan canlı bir konuşma kapısıdır.Karşı taraf kabul ederse çift yönlü bir konuşma başlar.Telefon görüşmesi gibi.
+	-CLient A -- Socket -- Server -- Socket -- Client B
+	-Tcp'nin garanti ettiği şeyler : Veri kaybolmaz
+					 Sıralama bozulmaz
+					 Aynı paket iki kere gelmez
+	-Mesajlar tek parça gönderilmez,paketlere bölünüp karşı tarafa gönderilir.Karşı tarafta birleştirilir.Dileyim paket 2 kayboldu.Burada TCP devreye giriyor ve paket 2 'yi yeniden gönder diyor.
+	-Burada bir ACK mekanizması görev alıyor.ACK'yı aldım demek gibi düşünebilirsin.Bana ack gelmezse bir süre bekliyorum bekliyorum hala gelmezse tekrar gönderiyorum.
+	-Diyelim cs oynuyoruz.Burada bir paket kaybolsa tcp tekrar gelmesini bekleyecek ms olacak ve ben çoktan ölmüş olacağım.Bu tür oyunlar Tcp kullanmayı sevmez,udp kullanır.
+	-UDP paketin ulaşıp ulaşmamasıyla ilgilenmez. Ben gönderdim gerisi beni bağlamaz der.
+	-Whatsapp gibi haberleşme uygulamaları tcp kullanır.Çünkü bir harf bile kaybolmamalıdır.Ama mesela görüntülü konuşurken udp kullanılır.Canlılık donmama daha önemlidir
+	-Şimdi gelelim yapacağımız uygulamaya.Bizde de bir paket kaybolmamalı asla.O yüzden tcp ile yapacağız.genel yapı aşağıdaki gibi olacak
+	-Android-tcp socket-server-tcp socket-android
+	-Bir server her zaman while(true)'da bekler.Her zaman açıktır.Diyelim telefonun çaldı.
+	-Socket en başta yoktur.accept() çalışınca soket oluşur.Kod olarak şöyle gösterilir: Socket socket = server.accept(); Bu konuşmanın başladığını gösterir bir nevi.
+	-Client ise şöyle istek atar: Socket socket = new Socket(ip, port); Bir nevi konuşmak istiyorum der.
+	-TCP'de aynı anda iki yönlü veri akışı olur çünkü ful dublextir.Half dublex'te ise sıra ile konuşulur telsiz örnek verilebilir.Simplex'te ise sen karşıya cevap veremezsin.Örneğin televizyon.
+	-Server'a gelen her kullanıcı için yeni bir socket oluşturulur.
+	-Thread dediğimiz şeyi işçi gibi düşün.Bir restoranda tek işçi olsaydı her şey aksardı.Bilgisayarda da durum aynıdır.Bir thread aynı anda 1 iş yapabilir.
+	-Android uygulaması açılınca ilk açılan thread Main Thread'dir.Bunun görevi sadece UI'dır.
+	-Bir mesaj geldiğinde socket thread "Ben mesajı aldım ama UI'ı değiştiremem"der ve UI'ı sadece MainThread değiştirebildiği için ona haber etmesi gerekir.Handler dediğimiz şey tam da bu aradaki kuryedir.Kodlarda handler.post(() -> şeklinde görülür.
+	-Özetle thread işi yapar. Handler işi taşır. Looper işi sıraya koyar. Main Thread ise UI'ı günceller.	
+	-CPU aynı anda bir çekirdekte 1 thread çalıştırabilir.Ama threatlar arasında o kadar hızlı geçiş yapar ki sen hepsini aynı anda çalışır zannedersin.Peki aynı anda 1000 thread açılsaydı ne olurdu?, hiçbir iş tam olmazdı.
+	-Bunun çözümü ise 1000 işçi almak yerine çok iyi 10 işçi alıp bu işleri bir havuzda sıraya koymaktır.İşi biten sıradaki işi alır.Thread ölmez.Buna Thread Pool
+ denir.
+	-Thread oluşturmak pahalıdır. Thread'i çalıştırmak ucuzdur. O yüzden profesyonel uygulamalar Thread üretmez, Thread'i yeniden kullanır.
+
+	
+	-
